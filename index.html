@@ -621,6 +621,16 @@ const cetak=MENU.flatMap(g=>g[1]).find(t=>t[0]=='cetak'),cetakAsli=cetak[3];
 cetak[3]=()=>{const w=[];if(!S.sk.kepsek)w.push('Nama kepala sekolah belum ada');if(!S.sk.guru&&!peg().some(p=>p.jab==JAB[1]))w.push('Nama guru kelas belum ada');const n=S.siswa.filter(s=>!(s.ttdo||s.ayah||s.ibu||s.wali)).length;if(n)w.push(n+' siswa belum punya nama orang tua/wali');
  return (w.length?`<section class="cd np"><b>${w.join('. ')}.</b><div class="bt"><button class="b s" onclick="go('guru')">Isi data guru</button><button class="b s" onclick="go('imp')">Impor Dapodik</button></div></section>`:'')+cetakAsli()};
 
+/* ===== Hak Cipta ===== */
+(()=>{const v=document.querySelector('#v'),f=document.createElement('footer');f.className='hc np';
+f.innerHTML='<div class="hcx"><span class="hcm" aria-hidden="true">©</span><div><small>Hak Cipta © 2026</small><strong>Rohiman Supriyadi</strong><small>Rapor TK Cerdas · Seluruh hak dilindungi</small></div><span class="hcs" aria-hidden="true">★</span></div>';
+v.insertAdjacentElement('afterend',f);
+const c=document.createElement('style');c.textContent=`.hc{margin:28px 0 12px;padding:3px;border-radius:22px;background:linear-gradient(110deg,#ffd54a,#ff7a9a,#8a63ec,#3aa0ff,#ffd54a);background-size:300% 100%;animation:hcg 8s linear infinite}
+.hcx{display:flex;align-items:center;justify-content:center;gap:16px;padding:14px 18px;border-radius:19px;background:linear-gradient(135deg,#2a2466,#4a358f);color:#fff;text-align:center}
+.hcx small{display:block;font-size:12px;letter-spacing:.08em;opacity:.85}.hcx strong{display:block;font:700 26px/1.3 Fredoka,Nunito,sans-serif;color:#ffd54a;text-shadow:0 2px 0 #0006}
+.hcm{flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font:800 30px/1 Nunito,sans-serif;background:linear-gradient(#ffe27a,#ffb020);color:#2a2466;box-shadow:0 4px 0 #0005}.hcs{font-size:30px;color:#ffd54a}
+@keyframes hcg{to{background-position:300% 0}}@media(prefers-reduced-motion:reduce){.hc{animation:none}}@media(max-width:480px){.hcs{display:none}}@media print{.hc{display:none!important}}`;document.head.appendChild(c)})();
+
 function render(){$('#nv').innerHTML=MENU.map(g=>(g[0]=='Utama'?`<div class="mg u"><img src="${IM.i_home}" alt="">Utama</div>`:`<div class="mg">${g[0]}</div>`)+g[1].map(t=>`<button class="${tab==t[0]?'on':''}" onclick="go('${t[0]}')"${tab==t[0]?' aria-current="page"':''}><span class="ic"><img class="${t[0]=='home'?'hm0':''}" src="${IM['i_'+t[0]]}" alt=""></span>${t[2]}</button>`).join('')).join('');
  $('#v').innerHTML=MENU.flatMap(g=>g[1]).find(t=>t[0]==tab)[3]();tpOpts();$('#sm').value=S.sem;$('#smv').textContent=S.sem=='2'?'2 (Genap)':'1 (Ganjil)';
  const bn=S.siswa.filter(s=>cek(s).length).length,bd=$('#bd');bd.hidden=!bn;bd.textContent=bn;$('#bl').setAttribute('aria-label',bn?bn+' rapor belum lengkap, buka Cetak Rapor':'Semua rapor lengkap')}
