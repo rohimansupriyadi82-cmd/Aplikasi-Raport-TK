@@ -997,4 +997,118 @@ ent[3]=function(){let h=v0();
 <script>
 (()=>{const fit=()=>{const tp=document.querySelector('.top');if(tp)document.documentElement.style.setProperty('--tph',tp.offsetHeight+'px')};
 const r0=render;render=function(){r0.apply(this,arguments);fit()};addEventListener('resize',fit);fit();temaSet(temaNow())})();
-</script></body></html>
+</script><style id="pdcss">/* ===== Menu Panduan Penggunaan ===== */
+.pd-flow{display:flex;flex-wrap:wrap;gap:8px 30px;margin:12px 0;padding:0;list-style:none}
+.pd-flow li{position:relative;flex:1 1 130px;max-width:230px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding:16px 10px 12px;border:2px solid var(--bd);border-radius:16px;background:var(--th);color:var(--ink);font-size:13.5px;line-height:1.4}
+.pd-flow li>i{position:absolute;top:-9px;left:-7px;width:26px;height:26px;border-radius:50%;background:#6a4ccf;color:#fff;font:800 13px/26px Nunito,sans-serif;font-style:normal}
+.pd-flow li>span{font-size:32px;line-height:1.1}
+.pd-flow li+li::before{content:'➜';position:absolute;left:-24px;top:50%;transform:translateY(-50%);font-size:18px;color:var(--mut)}
+.pd-d{margin:10px 0;padding:0!important}
+.pd-d>summary{cursor:pointer;padding:14px 18px;font:700 18px Fredoka,Nunito,sans-serif;color:var(--ink)}
+.pd-d>div{padding:0 18px 16px}
+.pd-d ul{margin:8px 0;padding-left:20px}.pd-d li{margin:4px 0}
+.pd-k{display:inline-block;font:800 12.5px Nunito,sans-serif;padding:1px 10px;border-radius:99px;background:#6a4ccf;color:#fff;white-space:nowrap}
+.pd-tip,.pd-warn{margin:10px 0;padding:10px 14px;border-radius:12px;border-left:6px solid #2f9e5e;background:rgba(47,158,94,.13)}
+.pd-warn{border-left-color:#e5533d;background:rgba(229,83,61,.13)}
+.pd-toc{display:flex;flex-wrap:wrap;gap:8px}
+.pd-h{margin:22px 0 6px;font:700 22px Fredoka,Nunito,sans-serif;color:var(--ink)}
+@media(max-width:600px){.pd-flow{flex-direction:column;gap:26px}.pd-flow li{max-width:none;flex:none}.pd-flow li+li::before{content:'⬇';left:50%;top:-22px;transform:translateX(-50%)}}
+@media print{.pd-np{display:none!important}.pd-flow li,.pd-tip,.pd-warn{break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+<script id="pdjs">
+/* ===== Menu Panduan Penggunaan (tambahan, tidak mengubah menu lain) ===== */
+(()=>{
+if(typeof MENU==='undefined'||MENU.some(g=>g[1].some(t=>t[0]==='panduan')))return;
+const flow=L=>'<ol class="pd-flow">'+L.map((x,i)=>`<li><i>${i+1}</i><span aria-hidden="true">${x[0]}</span><div>${x[1]}</div></li>`).join('')+'</ol>';
+const K=t=>`<span class="pd-k">${t}</span>`,ul=L=>'<ul>'+L.map(x=>`<li>${x}</li>`).join('')+'</ul>',tip=t=>`<div class="pd-tip">💡 <b>Tips:</b> ${t}</div>`,warn=t=>`<div class="pd-warn">⚠️ <b>Perhatian:</b> ${t}</div>`;
+
+/* [kelompok, id menu, ikon, judul, fungsi, alur, rincian] */
+const BAB=[
+['Utama','home','🏠','Beranda','Ringkasan kelas dan jalan pintas ke pekerjaan yang belum selesai.',
+ [['👀','Lihat kartu pengingat dan angka ringkasan'],['🧭','Ikuti <b>Alur Menyusun Rapor</b>; tanda ✓ berarti selesai'],['👆','Klik nama anak di <b>Perlu Dilengkapi</b>'],['✍️','Lengkapi di menu Penilaian']],
+ ul(['Kartu atas: hitung mundur pembagian rapor, jumlah rapor belum lengkap, dan agenda 7 hari ke depan.','Angka ringkasan: jumlah anak didik, Kelompok A/B, rata-rata kelengkapan, dan rapor siap cetak.','Grafik <b>Perkembangan per Elemen</b> memakai BB, MB, BSH, BSB.',K('✨ Isi otomatis semester semua anak')+' mengisi bagian yang masih kosong untuk semua anak.'])+
+ warn('Tombol isi otomatis memberi nilai <b>BSH</b> pada semua indikator yang kosong, serta kegiatan kokurikuler dan ekstrakurikuler contoh. Guru wajib memeriksa dan menyesuaikan dengan pengamatan nyata sebelum rapor dicetak.')],
+['Data induk','siswa','🧒','Data Siswa','Menambah, mengubah, mencari, dan menghapus data anak.',
+ [['➕','Klik <b>Tambah siswa</b>'],['📝','Isi data; Nama lengkap wajib'],['📷','Pilih pas foto 3×4 (boleh dikosongkan)'],['💾','Klik <b>Simpan siswa</b>']],
+ ul([K('Nilai')+' membuka penilaian anak tersebut.',K('Ubah')+' memperbaiki data. Ikon tempat sampah menghapus satu anak.','Kotak pencarian mencari nama atau rombel; pilihan di sampingnya menyaring TK A atau TK B.','<b>Penanda tangan rapor</b>: isi nama orang tua/wali yang akan menandatangani. Jika kosong, dipakai nama ayah, lalu ibu.','Belum ada data? '+K('Muat 2 siswa contoh')+' untuk mencoba aplikasi.'])+
+ '<p><b>Unggah foto massal</b></p>'+flow([['🏷️','Ganti nama file foto dengan NISN, mis. <code>0012345678.jpg</code>'],['📂','Buka <b>Unggah foto massal</b>'],['🖱️','Seret foto, pilih banyak file, atau pilih satu folder'],['✅','Periksa daftar hasil']])+
+ warn('<b>Hapus semua</b> menghapus seluruh siswa dan tidak bisa dibatalkan. Salin cadangan dulu.')],
+['Data induk','guru','👩‍🏫','Data Guru & Pegawai','Data kepala sekolah, guru, dan tenaga kependidikan untuk tanda tangan rapor.',
+ [['📝','Isi nama lengkap, gelar, dan NIP/NUPTK'],['🎓','Pilih jabatan'],['👥','Untuk Guru Kelas, pilih kelompok TK A atau B'],['💾','Klik <b>Simpan</b>']],
+ ul(['Kepala Sekolah hanya boleh satu.','Nama Kepala Sekolah dan Guru Kelas otomatis masuk ke Identitas Sekolah dan tanda tangan rapor.','Guru Kelas yang tercetak mengikuti kelompok anak.','Tombol '+K('Ubah')+' dan '+K('Hapus')+' ada di setiap baris.'])],
+['Data induk','imp','📥','Impor Excel','Memasukkan banyak data sekaligus dari Dapodik atau Excel biasa.',
+ [['⬇️','Unduh Daftar Peserta Didik dari Dapodik (.xlsx)'],['📂','Pilih file di menu Impor Excel'],['⚙️','Aplikasi mengenali kolom otomatis'],['🔍','Periksa hasil di Data Siswa']],
+ '<p><b>Excel buatan sendiri</b></p>'+flow([['📋','Klik <b>Salin judul kolom</b>'],['📊','Tempel di baris pertama Excel, lalu isi data'],['📤','Pilih file, atau salin sel lalu tempel di kotak'],['✅','Klik <b>Impor data tempelan</b> jika memakai tempel']])+
+ ul(['Hanya kolom Nama Lengkap yang wajib. Kelompok diisi A atau B; Jenis Kelamin L atau P.','Siswa dengan nama atau NISN yang sama tidak digandakan.','File daftar guru/PTK dari Dapodik juga bisa dipilih. Setelah diimpor, periksa jabatan dan kelompok guru.'])],
+['Data induk','sek','🏫','Identitas Sekolah','Data sekolah, logo, dan foto profil. Dipakai di sampul, identitas, dan tanda tangan rapor.',
+ [['🏫','Isi nama TK, NPSN, alamat'],['✒️','Isi kepala sekolah dan guru kelas'],['📅','Isi kota dan tanggal rapor'],['🖼️','Ganti logo dan foto profil']],
+ ul(['Isian tersimpan otomatis saat diketik.','Logo juga bisa diganti dengan mengklik logo di bilah atas. Disarankan PNG transparan.','Tombol kembali ke logo atau foto bawaan muncul setelah Anda menggantinya.'])],
+['Data induk','kal','🗓️','Kalender Pendidikan','Kalender Jawa Barat, hari efektif, dan agenda sekolah.',
+ [['📆','Pilih Tahun Pelajaran dan Semester di atas'],['👆','Klik tanggal untuk melihat agenda'],['➕','Tambah agenda sendiri di bagian bawah'],['🏆','Klik <b>Pakai di rapor</b> untuk tanggal rapor']],
+ ul(['Panah ‹ › berpindah bulan.','Agenda buatan sendiri bisa dihapus.','Jenis <b>Libur</b> memengaruhi hitungan hari belajar dan presensi.'])+tip('Tanggal bertanda <b>Perkiraan</b> perlu dicocokkan dengan edaran terbaru.')],
+['Penilaian','nilai','✍️','Penilaian Perkembangan','Menilai indikator dan menyusun narasi rapor tiap anak.',
+ [['🧒','Pilih anak (atau tombol ‹ ›)'],['🔘','Pilih BB, MB, BSH, atau BSB tiap indikator'],['💬','Periksa catatan guru'],['📄','Periksa dan sunting narasi'],['🎨','Isi kokurikuler, ekstrakurikuler, pertumbuhan']],
+ ul(['<b>BB</b> Belum Berkembang · <b>MB</b> Mulai Berkembang · <b>BSH</b> Berkembang Sesuai Harapan · <b>BSB</b> Berkembang Sangat Baik.',K('✨ Isi otomatis semua isian anak ini')+' mengisi bagian yang kosong.',K('Isi sisa indikator dengan BSH')+' hanya mengisi nilai yang belum dipilih.',K('Buat semua narasi otomatis')+' menyusun ulang narasi ketiga elemen.','Catatan guru: klik pilihan hijau (kekuatan) atau kuning (perlu dukungan), atau ketik sendiri.','Kokurikuler: isi nama kegiatan, keterlibatan, hal yang tampak, lalu '+K('Buat narasi kokurikuler')+'.','Pertumbuhan dan kehadiran: berat, tinggi, lingkar kepala, sakit, izin, alpa.','Bilah persentase di atas menunjukkan kelengkapan indikator dan narasi.'])+
+ warn('<b>Buat narasi otomatis</b> dan <b>Buat semua narasi otomatis</b> menimpa narasi yang sudah Anda sunting. Pakai sebelum menyunting, bukan sesudahnya.')],
+['Penilaian','an','📒','Catatan Anekdot','Mencatat kejadian penting yang diamati sehari-hari.',
+ [['🧒','Pilih anak'],['📅','Isi tanggal dan elemen'],['✏️','Tulis pengamatan, klik <b>Simpan catatan</b>'],['➡️','Klik <b>Masukkan ke narasi</b>'],['🔄','Buat ulang narasi di menu Penilaian']],
+ ul(['Catatan bertanda <b>Otomatis</b> disusun dari nilai indikator.',K('✨ Perbarui catatan otomatis')+' menyusun ulang untuk satu anak; '+K('Buat untuk semua anak')+' untuk seluruh kelas.','Setiap catatan bisa diubah atau dihapus.'])+tip('Catatan otomatis tidak menggantikan pengamatan nyata. Tambahkan catatan sendiri.')],
+['Penilaian','ind','📋','Daftar Indikator','Menyesuaikan indikator penilaian dengan kurikulum sekolah.',
+ [['🔎','Cari elemen yang akan diubah'],['✏️','Ubah nama, kemampuan, dan rekomendasi'],['➕','Klik <b>Tambah indikator</b> bila perlu'],['🔄','Buat ulang narasi agar memakai kalimat baru']],
+ ul(['Kolom Kemampuan berupa frasa kerja tanpa nama anak, mis. <i>menghitung benda 1–10</i>.','Perubahan tersimpan otomatis.',K('Kembalikan ke bawaan')+' membatalkan semua perubahan indikator.'])+warn('Atur indikator <b>di awal semester</b>, sebelum mulai menilai.')],
+['Penilaian','pres','✅','Presensi Harian','Mengisi kehadiran anak setiap hari.',
+ [['📅','Pilih tanggal'],['🙋','Klik <b>Tandai sisanya hadir</b>'],['🤒','Ubah anak yang Sakit, Izin, atau Alpa'],['📊','Angka masuk ke rapor dan rekap']],
+ ul(['Ketuk sekali untuk memilih, ketuk lagi untuk membatalkan.','Akhir pekan dan hari libur di kalender tidak bisa diisi.'])],
+['Penilaian','porto','🖼️','Portofolio Anak','Menyimpan foto hasil karya untuk dilampirkan di rapor.',
+ [['🧒','Pilih anak'],['📸','Pilih foto dan tulis catatan'],['💾','Klik <b>Simpan foto</b>'],['☑️','Centang <b>Lampirkan di rapor</b>']],
+ ul(['Foto tersimpan per tahun pelajaran dan semester.','Rapor memuat 4 foto per halaman portofolio.'])+tip('Simpan foto yang penting saja. Ruang penyimpanan peramban terbatas.')],
+['Laporan','rekap','📊','Rekap Kelas','Melihat capaian seluruh anak dalam satu tabel.',
+ [['👥','Pilih kelompok'],['🔍','Periksa kolom <b>Perlu perhatian</b>'],['📋','Klik <b>Salin untuk Excel</b>'],['📊','Tempel di Excel']],
+ ul(['Tingkat tiap elemen dihitung dari rata-rata indikator.','<b>Perlu perhatian</b> = jumlah indikator yang masih BB.'])],
+['Laporan','cetak','🖨️','Cetak Rapor','Pratinjau, pemeriksaan, dan pencetakan rapor.',
+ [['📚','Pilih semester'],['🧒','Pilih satu anak atau semua'],['⚠️','Baca peringatan dan lengkapi data'],['👀','Gulir pratinjau'],['🖨️','Cetak atau simpan PDF']],
+ ul(['Isi rapor: sampul, identitas, laporan perkembangan, ekstrakurikuler, pertumbuhan, kehadiran, refleksi orang tua, tanda tangan, dan portofolio.','Ukuran kertas <b>F4 (215 × 330 mm)</b>.','Jika tombol <b>Cetak</b> tidak bereaksi, tekan <b>Ctrl + P</b> (Mac: ⌘ + P).'])+tip('Di jendela cetak, pilih kertas F4, skala 100%, dan aktifkan <b>Grafik latar belakang</b>.')],
+['Laporan','kembang','📈','Perkembangan Anak','Membandingkan rata-rata nilai anak antarsemester.',
+ [['🧒','Pilih anak'],['📈','Lihat batang tiap elemen'],['🔁','Bandingkan antarsemester']],
+ ul(['Skala 1 (BB) sampai 4 (BSB).','Grafik muncul untuk semester yang sudah dinilai.'])],
+['Laporan','periksa','🕵️','Pemeriksa Narasi','Menemukan narasi kosong, nama tertukar, dan kalimat yang sama.',
+ [['🔍','Buka menu ini sebelum mencetak'],['⚠️','Baca daftar masalah'],['👆','Klik nama anak'],['✏️','Perbaiki, lalu periksa lagi']],
+ ul(['Bagian pertama: data kosong atau nama anak lain di dalam narasi.','Bagian kedua: kalimat yang sama pada beberapa anak. Variasikan agar rapor terasa personal.'])],
+['Laporan','rekapp','🗒️','Rekap Presensi','Rekap kehadiran bulanan dan semester.',
+ [['📅','Pilih bulan'],['👥','Pilih kelompok'],['👀','Periksa tabel'],['⬇️','Klik <b>Unduh Excel F4 (semester)</b>']],
+ ul(['File Excel berisi satu lembar rekap semester dan satu lembar tiap bulan.','Data berasal dari menu Presensi Harian.'])],
+['Sistem','data','🛟','Cadangan Data','Menyelamatkan dan memindahkan data.',
+ [['📋','Klik <b>Salin cadangan</b>'],['📝','Tempel di Notepad, simpan dengan nama bertanggal'],['💻','Di perangkat lain, buka menu Cadangan Data'],['📥','Ganti isi kotak dengan teks cadangan'],['♻️','Klik <b>Pulihkan dari teks</b>']],
+ warn('Data hanya tersimpan di <b>peramban pada perangkat ini</b>. Menghapus data peramban akan menghapus rapor. Cadangkan setiap selesai bekerja.')+ul(['Memulihkan cadangan akan menimpa data yang sekarang. Salin data sekarang dulu bila masih diperlukan.','Jika ada foto, teks cadangan sangat panjang. Pastikan tersalin utuh.'])]
+];
+
+function vPanduan(){
+ let grp='';
+ return `<h2>Panduan penggunaan</h2>
+<section class="cd"><p>Panduan lengkap <b>Rapor TK Cerdas</b>. Klik judul untuk membuka langkah-langkahnya.</p>
+<div class="bt pd-np"><button class="b" onclick="pdSemua(true)">Buka semua</button><button class="b s" onclick="pdSemua(false)">Tutup semua</button><button class="b s" onclick="pdSemua(true);window.print()">Cetak panduan</button></div></section>
+<section class="cd"><h3>🗺️ Alur besar: dari awal sampai rapor tercetak</h3>${flow([['🏫','Isi <b>Identitas Sekolah</b> dan <b>Data Guru</b>'],['🧒','<b>Impor</b> atau tambah <b>Data Siswa</b>'],['🗓️','Cek <b>Kalender</b> dan <b>Indikator</b>'],['✅','Harian: <b>Presensi</b>, <b>Anekdot</b>, <b>Portofolio</b>'],['✍️','Akhir semester: <b>Penilaian</b> dan narasi'],['🕵️','<b>Pemeriksa Narasi</b>'],['🖨️','<b>Cetak Rapor</b>'],['🛟','<b>Cadangan Data</b>']])}</section>
+<section class="cd"><h3>🧰 Tombol di bilah atas</h3>${ul(['☰ membuka menu di layar HP.','<b>Logo</b>: klik untuk mengganti logo sekolah.','<b>Tahun Pelajaran</b> dan <b>Semester</b>: pastikan benar sebelum mengisi. Nilai disimpan terpisah tiap semester.','<b>Tema</b>: Terang, Lembut, atau Gelap.','🔔 <b>Lonceng</b>: jumlah rapor belum lengkap; klik untuk ke Cetak Rapor.','<b>Foto profil</b>: membuka Identitas Sekolah.'])}</section>
+<section class="cd pd-np"><h3>📑 Daftar isi</h3><div class="pd-toc">${BAB.map(b=>`<button class="b s sm" onclick="pdKe('${b[1]}')">${b[2]} ${b[3]}</button>`).join('')}<button class="b s sm" onclick="pdKe('masalah')">❓ Jika ada masalah</button></div></section>
+${BAB.map(b=>{const h=b[0]!==grp?`<h3 class="pd-h">${grp=b[0]}</h3>`:'';return h+`<details class="cd pd-d" id="pd-${b[1]}"><summary>${b[2]} ${b[3]}</summary><div><p>${b[4]}</p>${flow(b[5])}${b[6]}<div class="bt pd-np"><button class="b" onclick="go('${b[1]}')">Buka menu ${b[3]} ➜</button></div></div></details>`}).join('')}
+<h3 class="pd-h">Bantuan</h3>
+<details class="cd pd-d" id="pd-masalah"><summary>❓ Jika ada masalah</summary><div>${ul(['<b>Data hilang atau kosong</b>: pastikan peramban dan perangkatnya sama, lalu cek Tahun Pelajaran dan Semester. Bila perlu, pulihkan dari cadangan.','<b>Nilai terlihat kosong</b>: semester yang dipilih mungkin berbeda.','<b>File Excel tidak terbaca</b>: simpan sebagai .xlsx, atau pakai cara tempel.','<b>Foto massal tidak cocok</b>: samakan nama file dengan NISN di Data Siswa.','<b>Penyimpanan penuh</b>: hapus foto portofolio yang tidak perlu.','<b>Tanda tangan kosong</b>: isi Data Guru dan nama orang tua.','<b>Jangan</b> memakai mode samaran (incognito), karena data hilang saat jendela ditutup.'])}</div></details>`}
+
+window.pdSemua=v=>document.querySelectorAll('#v .pd-d').forEach(d=>d.open=v);
+window.pdKe=id=>{const d=document.getElementById('pd-'+id);if(!d)return;d.open=true;const t=document.querySelector('.top');window.scrollTo(0,d.getBoundingClientRect().top+window.scrollY-(t?t.offsetHeight:0)-10)};
+IM.i_panduan=ikon('📘');
+MENU.push(['Bantuan',[['panduan','','Panduan Penggunaan',vPanduan]]]);
+render();
+})();
+</script>
+<script id="fix11">
+/* ===== Perbaikan: tombol Cetak di hosting & pemulihan cadangan ===== */
+(()=>{
+const c=MENU.flatMap(g=>g[1]).find(t=>t[0]==='cetak'),c0=c[3];
+c[3]=()=>c0().replace(/<p class="mut">Untuk menyimpan PDF atau mencetak,[^<]*<\/p>/,'<div class="bt"><button class="b" onclick="window.print()">Cetak / Simpan PDF</button></div><p class="mut">Pilih kertas F4 (215 × 330 mm). Jika tombol tidak bereaksi, tekan Ctrl + P.</p>');
+const r0=rest;
+rest=t=>{const D=JSON.parse(t);if(!D||!Array.isArray(D.siswa))throw new Error('cadangan tidak valid');
+ delete S.ind;r0(t);for(const k in DEF)IND[k]=JSON.parse(JSON.stringify((S.ind||DEF)[k]||DEF[k]));if(S.ind)S.ind=IND;refAll()};
+})();
+</script>
+</body></html>
