@@ -885,7 +885,100 @@ button.b.s:disabled{opacity:.4;cursor:default}
 .sc small{font-size:14px!important;line-height:1.15}
 .sc b{font-size:34px}
 }
+
+/* ===== v10: foto siswa (per siswa + massal) ===== */
+.fpw{grid-column:1/-1}
+.fprow{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}
+.fpv{width:90px;height:120px;border-radius:12px;border:2px dashed var(--bd);display:flex;align-items:center;justify-content:center;overflow:hidden;text-align:center;font-size:12px;color:var(--mut);background:var(--sf);flex:none}
+.fpv img{width:100%;height:100%;object-fit:cover;display:block}
+.fpc{flex:1;min-width:200px;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.fm{padding:0!important}
+.fm>summary{cursor:pointer;padding:14px 18px;font:700 18px "Fredoka","Nunito",sans-serif;list-style:none;display:flex;align-items:center;gap:10px}
+.fm>summary::-webkit-details-marker{display:none}
+.fm>summary::after{content:"\25BE";margin-left:auto;transition:transform .18s}
+.fm[open]>summary::after{transform:rotate(180deg)}
+.fm>summary:focus-visible{outline:3px solid var(--ac2);outline-offset:-3px;border-radius:14px}
+.fmb{padding:0 18px 18px}
+.fmb code{background:var(--bd);border-radius:6px;padding:1px 6px;font-size:.92em}
+.fmst{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.fmst .pill:not(.au){background:var(--bd);color:var(--ink)}
+.fmo{display:flex;align-items:center;gap:8px;margin:8px 0;font-weight:700}
+.dz{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;border:2.5px dashed var(--bd);border-radius:18px;padding:22px 14px;cursor:pointer;background:color-mix(in srgb,var(--sf) 88%,var(--ac2) 12%);margin:6px 0 10px}
+.dz b{font:700 18px "Fredoka","Nunito",sans-serif;color:var(--ink)}
+.dz span{font:600 15px "Nunito",sans-serif;color:var(--mut)}
+.dz:hover,.dz.on{border-color:var(--ac)}
+.dz:focus-within{outline:3px solid var(--ac2);outline-offset:2px}
+.dz input{position:absolute;opacity:0;width:1px;height:1px}
+.fres{margin-top:12px}
+.fres>b{display:block;margin-bottom:6px}
+.frl{max-height:300px;overflow:auto;border:1.5px solid var(--bd);border-radius:12px}
+.fri{display:flex;align-items:center;gap:10px;padding:6px 10px;border-bottom:1px solid var(--bd);flex-wrap:wrap}
+.fri:last-child{border-bottom:0}
+.fri img{width:30px;height:40px;object-fit:cover;border-radius:6px;flex:none}
+.fri .fn{flex:1;min-width:140px;overflow-wrap:anywhere}
+.fri .fn small{display:block;color:var(--mut)}
+.fs{font-weight:800;font-size:12.5px;padding:3px 10px;border-radius:99px;white-space:nowrap}
+.fs.ok{background:#d8f6df;color:#17692b}
+.fs.wr{background:#ffe9c7;color:#8a4b00}
+.fs.er{background:#ffdcd9;color:#9b1c13}
 </style>
+<script id="v10js">
+(()=>{
+const ent=MENU.flatMap(g=>g[1]).find(t=>t[0]==='siswa');if(!ent)return;
+const v0=ent[3];let fres=null,fmOpen=false,busy=false;
+const nz=x=>String(x==null?'':x).replace(/\D/g,'').replace(/^0+/,'');
+const krop=src=>new Promise((ok,no)=>{const im=new Image();im.onload=()=>{try{const c=document.createElement('canvas');c.width=150;c.height=200;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,150,200);const r=Math.max(150/im.width,200/im.height);g.drawImage(im,(150-im.width*r)/2,(200-im.height*r)/2,im.width*r,im.height*r);ok(c.toDataURL('image/jpeg',.8))}catch(x){no(x)}};im.onerror=()=>no(new Error('img'));im.src=src});
+const cari=fn=>{const base=fn.replace(/\.[^.]+$/,'');const runs=(base.match(/\d+/g)||[]).map(r=>r.replace(/^0+/,'')).filter(Boolean);if(!runs.length)return{};const hit=S.siswa.filter(s=>{const d=nz(s.nisn);return d&&runs.includes(d)});return hit.length===1?{s:hit[0]}:hit.length?{amb:hit}:{}};
+function fpvUpd(){const v=document.getElementById('fpv'),h=document.getElementById('fph');if(v)v.innerHTML=dr.foto?`<img src="${dr.foto}" alt="Foto siswa">`:'<span>Belum ada foto</span>';if(h)h.hidden=!dr.foto}
+window.ftoSave=function(inp){const f=inp.files[0];if(!f)return;const u=URL.createObjectURL(f);krop(u).then(d=>{dr.foto=d;fpvUpd();toast('Foto siap. Klik Simpan siswa')}).catch(()=>toast('Foto tidak bisa dibaca. Coba file JPG atau PNG')).finally(()=>URL.revokeObjectURL(u))};
+window.fotoHapus=function(){dr.foto='';fpvUpd();const i=document.getElementById('fpf');if(i)i.value='';toast('Foto dihapus. Klik Simpan siswa')};
+window.fmSet=v=>{fmOpen=v};
+window.fmTutup=()=>{fres=null;render()};
+window.fotoMassal=async function(list){
+ if(busy)return;list=[...list];
+ const files=list.filter(f=>/^image\//i.test(f.type)||/\.(jpe?g|png|webp|gif|bmp|avif|heic|heif)$/i.test(f.name));
+ if(!files.length){toast('Tidak ada file gambar yang dipilih');return}
+ if(!S.siswa.some(s=>nz(s.nisn))){toast('Belum ada siswa yang punya NISN. Isi NISN di data siswa atau lewat Impor Excel dulu');return}
+ const cb=document.getElementById('fmt'),timpa=!cb||cb.checked,p=document.getElementById('fmp');
+ busy=true;
+ const res={rows:[],ok:0,skip:0,miss:0,amb:0,dup:0,err:0,non:list.length-files.length},claimed=new Set(),old=new Map();
+ const ex=f=>/^\s*\d+\s*$/.test(f.name.replace(/\.[^.]+$/,''))?0:1;files.sort((a,b)=>ex(a)-ex(b)||a.name.localeCompare(b.name,undefined,{numeric:true}));
+ let i=0;
+ for(const f of files){
+  i++;if(p)p.textContent='Memproses '+i+' dari '+files.length+'…';
+  await new Promise(r=>setTimeout(r,0));
+  const m=cari(f.name),row={f:f.name};res.rows.push(row);
+  if(m.amb){row.st='amb';row.nm=m.amb.map(s=>s.nama).join(' / ');res.amb++;continue}
+  if(!m.s){row.st='miss';res.miss++;continue}
+  const s=m.s;row.nm=s.nama;
+  if(claimed.has(s.id)){row.st='dup';res.dup++;continue}
+  if(s.foto&&!timpa){row.st='skip';res.skip++;continue}
+  let u;
+  try{u=URL.createObjectURL(f);const d=await krop(u);old.set(s.id,s.foto||'');s.foto=d;claimed.add(s.id);row.st='ok';row.sid=s.id;res.ok++}
+  catch(x){row.st='err';res.err++}
+  finally{if(u)URL.revokeObjectURL(u)}
+ }
+ if(res.ok){try{localStorage.setItem('rtk',JSON.stringify(S))}catch(x){
+  if(x&&(x.name==='QuotaExceededError'||x.code===22||x.code===1014)){old.forEach((v,id)=>{const s=S.siswa.find(z=>z.id==id);if(s)s.foto=v});res.rows.forEach(r=>{if(r.st==='ok'){r.st='err'}});res.err+=res.ok;res.ok=0;res.full=1}
+  else res.mem=1}}
+ fres=res;fmOpen=true;busy=false;render();
+ toast(res.full?'Penyimpanan peramban penuh. Foto tidak disimpan':res.ok+' foto berhasil dipasang'+(res.miss+res.amb+res.err?'. Lihat daftar hasil untuk yang belum cocok':''));
+};
+const ST={ok:['Berhasil','ok'],skip:['Dilewati, sudah ada foto','wr'],miss:['NISN tidak ditemukan','er'],amb:['NISN kembar, tidak diproses','er'],dup:['File ganda untuk siswa ini','wr'],err:['Gambar tidak terbaca','er']};
+const panel=()=>{if(!fres)return'';const r=fres;
+ const bits=[r.ok&&r.ok+' berhasil',r.skip&&r.skip+' dilewati',r.miss&&r.miss+' tidak cocok',r.amb&&r.amb+' NISN kembar',r.dup&&r.dup+' file ganda',r.err&&r.err+' gagal',r.non&&r.non+' bukan gambar'].filter(Boolean).join(', ')||'Tidak ada yang diproses';
+ const tanpa=S.siswa.filter(s=>!s.foto);
+ const rows=r.rows.slice(0,300).map(x=>{const st=ST[x.st]||['',''],sw=x.sid&&S.siswa.find(z=>z.id==x.sid);return `<div class="fri">${sw&&sw.foto?`<img src="${sw.foto}" alt="">`:''}<span class="fn">${e(x.f)}${x.nm?`<small>${x.st==='ok'?'→ ':''}${e(x.nm)}</small>`:''}</span><span class="fs ${st[1]}">${st[0]}</span></div>`}).join('');
+ return `<div class="fres" role="status"><b>Hasil: ${bits}.</b>${r.full?'<p class="mut"><b>Penyimpanan peramban penuh.</b> Foto tidak disimpan. Hapus foto portofolio yang tidak perlu atau perkecil jumlah foto, lalu coba lagi.</p>':''}${r.mem?'<p class="mut">Peramban tidak bisa menyimpan permanen. Foto hanya ada selama halaman ini terbuka. Salin cadangan di menu Cadangan Data.</p>':''}<div class="frl">${rows||'<div class="fri mut">Tidak ada baris.</div>'}</div>${tanpa.length?`<p class="mut">Siswa yang belum punya foto (${tanpa.length}): ${tanpa.slice(0,12).map(s=>e(s.nama)).join(', ')}${tanpa.length>12?' dan '+(tanpa.length-12)+' lainnya':''}.</p>`:'<p class="mut"><b>Semua siswa sudah punya foto.</b></p>'}<div class="bt"><button class="b s sm" onclick="fmTutup()">Tutup hasil</button></div></div>`};
+const card=()=>{const n=S.siswa.length,ada=S.siswa.filter(s=>s.foto).length,tn=S.siswa.filter(s=>!nz(s.nisn)).length;
+ return `<details class="cd fm" ${fmOpen?'open':''} ontoggle="fmSet(this.open)"><summary>📷 Unggah foto massal (nama file = NISN)</summary><div class="fmb"><p class="mut">Beri nama tiap file foto dengan NISN siswa, misalnya <code>0012345678.jpg</code>. Tambahan di belakang NISN tetap dikenali, misalnya <code>0012345678_Budi.jpg</code>. Foto otomatis dipotong 3×4 dan dipasang pada Identitas Anak Didik di rapor. Untuk satu siswa saja, pakai tombol <b>Ubah</b> pada siswa lalu pilih pas foto.</p><div class="fmst"><span class="pill">${ada} dari ${n} siswa sudah berfoto</span>${tn?`<span class="pill au">${tn} siswa belum punya NISN</span>`:''}</div><label class="fmo"><input type="checkbox" id="fmt" checked style="width:auto"> Ganti foto yang sudah ada</label><label class="dz" ondragover="event.preventDefault();this.classList.add('on')" ondragleave="this.classList.remove('on')" ondrop="event.preventDefault();this.classList.remove('on');fotoMassal(event.dataTransfer.files)"><b>Seret foto ke sini</b><span>atau klik untuk memilih banyak foto sekaligus</span><input type="file" id="fmf" accept="image/*" multiple aria-label="Pilih banyak foto siswa" onchange="fotoMassal(this.files);this.value=''"></label><div class="bt"><button type="button" class="b s sm" onclick="this.nextElementSibling.click()">Pilih satu folder</button><input type="file" webkitdirectory multiple hidden onchange="fotoMassal(this.files);this.value=''"></div><div class="mut" id="fmp" role="status"></div>${panel()}</div></details>`};
+const FRE=/<div><label>Pas foto 3.4 \(opsional\)<\/label><input type="file" accept="image\/\*" onchange="ftoSave\(this\)"><\/div>/;
+ent[3]=function(){let h=v0();
+ if(edit!==null){h=h.replace(FRE,()=>`<div class="fpw"><label>Pas foto 3×4 (opsional)</label><div class="fprow"><div class="fpv" id="fpv">${dr.foto?`<img src="${dr.foto}" alt="Foto siswa">`:'<span>Belum ada foto</span>'}</div><div class="fpc"><input type="file" id="fpf" accept="image/*" onchange="ftoSave(this)" aria-label="Pilih pas foto siswa"><button type="button" class="b s sm" id="fph" onclick="fotoHapus()" ${dr.foto?'':'hidden'}>Hapus foto</button><div class="mut">Nama file bebas. Foto dipotong otomatis menjadi 3×4. Untuk banyak siswa sekaligus, tutup formulir ini lalu pakai <b>Unggah foto massal</b>.</div></div></div></div>`)}
+ else if(S.siswa.length){h=h.replace('<section class="cd" style="overflow-x:auto">',()=>card()+'<section class="cd" style="overflow-x:auto">')}
+ return h};
+})();
+</script>
 <script>
 (()=>{const fit=()=>{const tp=document.querySelector('.top');if(tp)document.documentElement.style.setProperty('--tph',tp.offsetHeight+'px')};
 const r0=render;render=function(){r0.apply(this,arguments);fit()};addEventListener('resize',fit);fit();temaSet(temaNow())})();
